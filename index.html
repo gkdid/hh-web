@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>혜화여자고등학교 특수학급</title>
+<style>
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #f4f6f8; color: #1f2d3d;
+  font-family: 'Malgun Gothic', '맑은 고딕', AppleGothic, sans-serif;
+  font-size: 14pt; line-height: 1.6; }
+
+header {
+  background: linear-gradient(135deg, #283593 0%, #5e35b1 100%);
+  color: #fff; padding: 36px 28px 30px; text-align: center;
+}
+header h1 { margin: 0 0 6px; font-size: 1.8em; font-weight: 900; letter-spacing: -1px; }
+header p { margin: 0; opacity: 0.92; font-size: 1em; }
+header .meta { margin-top: 10px; font-size: 0.85em; opacity: 0.8; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 24px 18px 60px; }
+
+section { margin-top: 32px; }
+section h2 {
+  margin: 0 0 14px; font-size: 1.3em; color: #263238;
+  border-bottom: 3px solid #cfd8dc; padding-bottom: 8px;
+}
+section h2 .count {
+  display: inline-block; padding: 2px 10px; border-radius: 12px; margin-left: 8px;
+  background: #eceff1; color: #455a64; font-size: 0.7em; font-weight: 500;
+  vertical-align: middle;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+
+.card {
+  display: block; text-decoration: none; color: inherit;
+  background: #fff; border: 1.5px solid #e0e6ec; border-radius: 14px;
+  padding: 16px 18px 14px 22px; position: relative; overflow: hidden;
+  min-height: 110px;
+}
+.card:hover {
+  border-color: #b0bec5;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+}
+.card .stripe {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #90a4ae;
+}
+.card .badge {
+  display: inline-block; padding: 3px 10px; border-radius: 12px;
+  background: #eceff1; color: #455a64; font-size: 0.78em; font-weight: 700;
+  margin-bottom: 8px;
+}
+.card h3 { margin: 4px 0 4px; font-size: 1.05em; color: #1a237e; font-weight: 700; }
+.card p { margin: 0; font-size: 0.92em; color: #546e7a; line-height: 1.5; }
+
+.c-green   .stripe { background: #2e7d32; } .c-green   .badge { background: #c8e6c9; color: #1b5e20; } .c-green   h3 { color: #1b5e20; }
+.c-purple  .stripe { background: #6a1b9a; } .c-purple  .badge { background: #e1bee7; color: #4a148c; } .c-purple  h3 { color: #4a148c; }
+.c-amber   .stripe { background: #e65100; } .c-amber   .badge { background: #ffe0b2; color: #bf360c; } .c-amber   h3 { color: #bf360c; }
+.c-indigo  .stripe { background: #3949ab; } .c-indigo  .badge { background: #c5cae9; color: #1a237e; } .c-indigo  h3 { color: #1a237e; }
+.c-cyan    .stripe { background: #0277bd; } .c-cyan    .badge { background: #b3e5fc; color: #01579b; } .c-cyan    h3 { color: #01579b; }
+.c-magenta .stripe { background: #ad1457; } .c-magenta .badge { background: #f8bbd0; color: #880e4f; } .c-magenta h3 { color: #880e4f; }
+.c-red     .stripe { background: #c62828; } .c-red     .badge { background: #ffcdd2; color: #b71c1c; } .c-red     h3 { color: #b71c1c; }
+.c-teal    .stripe { background: #00695c; } .c-teal    .badge { background: #b2dfdb; color: #004d40; } .c-teal    h3 { color: #004d40; }
+.c-maroon  .stripe { background: #b71c1c; } .c-maroon  .badge { background: #ffcdd2; color: #7f0000; } .c-maroon  h3 { color: #7f0000; }
+.c-lime    .stripe { background: #689f38; } .c-lime    .badge { background: #dcedc8; color: #33691e; } .c-lime    h3 { color: #33691e; }
+.c-blue    .stripe { background: #1565c0; } .c-blue    .badge { background: #bbdefb; color: #0d47a1; } .c-blue    h3 { color: #0d47a1; }
+.c-rose    .stripe { background: #d81b60; } .c-rose    .badge { background: #f8bbd0; color: #880e4f; } .c-rose    h3 { color: #880e4f; }
+.c-orange  .stripe { background: #f57c00; } .c-orange  .badge { background: #ffe0b2; color: #e65100; } .c-orange  h3 { color: #e65100; }
+.c-pink    .stripe { background: #c2185b; } .c-pink    .badge { background: #f8bbd0; color: #880e4f; } .c-pink    h3 { color: #880e4f; }
+
+footer { text-align: center; color: #90a4ae; font-size: 0.85em; padding: 20px 0 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌱 혜화여자고등학교 특수학급</h1>
+  <p>국어·사회·수학·도덕 융합 학습지 — 인쇄·화면 모두 사용</p>
+  <div class="meta">총 26종 · 카드를 누르면 학습지가 열립니다 (뒤로 가기로 돌아오기)</div>
+</header>
+
+<main>
+
+<section>
+  <h2>🤝 사회성과 관계 <span class="count">3종</span></h2>
+  <div class="grid">
+    <a class="card c-green" href="korean_social.html">
+      <div class="stripe"></div>
+      <span class="badge">국어·사회성</span>
+      <h3>함께 살아가는 우리</h3>
+      <p>더불어 살기 위한 약속과 표현</p>
+    </a>
+    <a class="card c-purple" href="korean_conflict.html">
+      <div class="stripe"></div>
+      <span class="badge">국어·갈등해결</span>
+      <h3>함께 해결하기</h3>
+      <p>멈춤·듣기·말하기·해결책 4단계</p>
+    </a>
+    <a class="card c-rose" href="meeting_conflict.html">
+      <div class="stripe"></div>
+      <span class="badge">하교 후</span>
+      <h3>만남과 갈등</h3>
+      <p>친구와의 만남, 부드러운 거절, 갈등 해결</p>
+    </a>
+  </div>
+</section>
+
+<section>
+  <h2>📱 디지털과 미디어 <span class="count">3종</span></h2>
+  <div class="grid">
+    <a class="card c-indigo" href="cyber_safety.html">
+      <div class="stripe"></div>
+      <span class="badge">사이버 안전</span>
+      <h3>나를 지키는 디지털</h3>
+      <p>메신저 예절·개인정보·결제 사기 예방</p>
+    </a>
+    <a class="card c-amber" href="delivery_practice.html">
+      <div class="stripe"></div>
+      <span class="badge">배달 앱</span>
+      <h3>배달 연습 앱</h3>
+      <p>수업용 시뮬레이션 (수학)</p>
+    </a>
+    <a class="card c-orange" href="delivery_gangbuk.html">
+      <div class="stripe"></div>
+      <span class="badge">배달 앱</span>
+      <h3>강북 배달</h3>
+      <p>배달 앱 흐름 익히기</p>
+    </a>
+  </div>
+</section>
+
+<section>
+  <h2>🚇 자립과 시민 생활 <span class="count">5종</span></h2>
+  <div class="grid">
+    <a class="card c-cyan" href="transit_navigation.html">
+      <div class="stripe"></div>
+      <span class="badge">대중교통</span>
+      <h3>혼자서도 척척</h3>
+      <p>지하철·버스·환승·요금 계산·길 묻기</p>
+    </a>
+    <a class="card c-magenta" href="consumer_refund.html">
+      <div class="stripe"></div>
+      <span class="badge">소비자</span>
+      <h3>똑똑한 소비자</h3>
+      <p>영수증·환불·온라인 결제·충동구매 막기</p>
+    </a>
+    <a class="card c-teal" href="workplace_manner.html">
+      <div class="stripe"></div>
+      <span class="badge">직장 예절</span>
+      <h3>일터에서 함께 일하기</h3>
+      <p>인사·호칭·보고·실수 대처</p>
+    </a>
+    <a class="card c-amber" href="solo_leisure.html">
+      <div class="stripe"></div>
+      <span class="badge">혼자 여가</span>
+      <h3>나만의 시간</h3>
+      <p>친구 수가 아니라 ‘내 마음의 안정’</p>
+    </a>
+    <a class="card c-green" href="pet_care.html">
+      <div class="stripe"></div>
+      <span class="badge">반려동물</span>
+      <h3>나의 가족, 나의 책임</h3>
+      <p>5대 자유·학대 신고·종별 관리·평생 비용</p>
+    </a>
+  </div>
+</section>
+
+<section>
+  <h2>🛡️ 안전과 응급 <span class="count">3종</span></h2>
+  <div class="grid">
+    <a class="card c-red" href="emergency_help.html">
+      <div class="stripe"></div>
+      <span class="badge">응급</span>
+      <h3>도와주세요!</h3>
+      <p>119·112 신고·응급처치·길 잃었을 때</p>
+    </a>
+    <a class="card c-maroon" href="climbing_safety.html">
+      <div class="stripe"></div>
+      <span class="badge">5월 8일</span>
+      <h3>클라이밍 안전</h3>
+      <p>실내 클라이밍장 견학 안전</p>
+    </a>
+    <a class="card c-lime" href="seoulforest_bike.html">
+      <div class="stripe"></div>
+      <span class="badge">5월 15일</span>
+      <h3>서울숲 자전거 안전</h3>
+      <p>서울숲 라이딩 안전</p>
+    </a>
+  </div>
+</section>
+
+<section>
+  <h2>📝 국어 <span class="count">1종</span></h2>
+  <div class="grid">
+    <a class="card c-blue" href="korean_spelling.html">
+      <div class="stripe"></div>
+      <span class="badge">맞춤법</span>
+      <h3>국어 맞춤법</h3>
+      <p>헷갈리는 맞춤법 정리</p>
+    </a>
+  </div>
+</section>
+
+<section>
+  <h2>🍜 외식·음식점 <span class="count">3종</span></h2>
+  <div class="grid">
+    <a class="card c-red" href="haidilao.html">
+      <div class="stripe"></div>
+      <span class="badge">외식</span>
+      <h3>하이디라오 이용하기</h3>
+      <p>재료 고르기·주문·계산</p>
+    </a>
+    <a class="card c-orange" href="malatang.html">
+      <div class="stripe"></div>
+      <span class="badge">외식</span>
+      <h3>마라탕 집 이용하기</h3>
+      <p>100g당 가격으로 계산</p>
+    </a>
+    <a class="card c-amber" href="mamstouch.html">
+      <div class="stripe"></div>
+      <span class="badge">패스트푸드</span>
+      <h3>맘스터치 이용하기</h3>
+      <p>메뉴판 보고 주문하기</p>
+    </a>
+  </div>
+</section>
+
+<section>
+  <h2>✈️ 여행·현장학습 <span class="count">3종</span></h2>
+  <div class="grid">
+    <a class="card c-cyan" href="jeju.html">
+      <div class="stripe"></div>
+      <span class="badge">여행 수학</span>
+      <h3>제주도 여행 예산</h3>
+      <p>비행기표·숙박·식사 예산</p>
+    </a>
+    <a class="card c-indigo" href="osaka.html">
+      <div class="stripe"></div>
+      <span class="badge">해외여행</span>
+      <h3>오사카·유니버셜</h3>
+      <p>환율 계산과 여행 수학</p>
+    </a>
+    <a class="card c-pink" href="lotteworld_visit.html">
+      <div class="stripe"></div>
+      <span class="badge">현장학습</span>
+      <h3>롯데월드 이용하기</h3>
+      <p>입장권 요금표 계산</p>
+    </a>
+  </div>
+</section>
+
+<section>
+  <h2>🧮 수학·융합 프로젝트 <span class="count">5종</span></h2>
+  <div class="grid">
+    <a class="card c-blue" href="allowance_routine.html">
+      <div class="stripe"></div>
+      <span class="badge">용돈·일과</span>
+      <h3>나의 하루와 용돈</h3>
+      <p>용돈 관리와 하루 일과 수학</p>
+    </a>
+    <a class="card c-green" href="salary.html">
+      <div class="stripe"></div>
+      <span class="badge">월급·가계부</span>
+      <h3>월급과 가계부</h3>
+      <p>시급·주급·월급 계산</p>
+    </a>
+    <a class="card c-pink" href="lotteworld_math.html">
+      <div class="stripe"></div>
+      <span class="badge">복지카드 할인</span>
+      <h3>롯데월드·스카이·아쿠아리움</h3>
+      <p>50% 할인 계산</p>
+    </a>
+    <a class="card c-magenta" href="lotteworld_project.html">
+      <div class="stripe"></div>
+      <span class="badge">현장학습 프로젝트</span>
+      <h3>우리 함께 롯데월드로!</h3>
+      <p>입장권·점심·기념품·하루 정리 4차시</p>
+    </a>
+    <a class="card c-orange" href="sports_monster.html">
+      <div class="stripe"></div>
+      <span class="badge">6월 25일</span>
+      <h3>스포츠몬스터 하남</h3>
+      <p>현장학습 수학</p>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  혜화여자고등학교 특수학급 — 어디서든 열리는 자체완결 배포본
+</footer>
+
+</body>
+</html>
