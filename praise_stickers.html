@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>칭찬 스티커 — 혜화여자고등학교 특수학급</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Pretendard', 'Malgun Gothic', '맑은 고딕', AppleGothic, sans-serif;
+  background: linear-gradient(135deg, #fef6ff 0%, #fff7e6 100%);
+  color: #2d2438;
+  min-height: 100vh;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* 상단 헤더 */
+.app-header {
+  background: linear-gradient(135deg, #6a1b9a 0%, #c2185b 100%);
+  color: #fff;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 2px 10px rgba(106, 27, 154, 0.2);
+}
+.app-header h1 {
+  margin: 0;
+  font-size: 1.5em;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+.app-header h1 .emoji { margin-right: 6px; }
+.app-header .sub { font-size: 0.85em; opacity: 0.85; margin-left: 8px; font-weight: 400; }
+
+.mode-toggle {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px;
+  border-radius: 12px;
+  gap: 4px;
+}
+.mode-toggle button {
+  border: none;
+  background: transparent;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.mode-toggle button.active {
+  background: #fff;
+  color: #6a1b9a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+main {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 20px 18px 60px;
+}
+
+/* ─── 학생 보기 모드 ─── */
+.view-stickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.student-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 16px rgba(106, 27, 154, 0.1);
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+.student-card:hover {
+  border-color: #ce93d8;
+  transform: translateY(-2px);
+}
+
+.sc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.sc-name {
+  font-size: 1.35em;
+  font-weight: 900;
+  color: #4a148c;
+}
+.sc-count {
+  font-size: 1.6em;
+  font-weight: 900;
+  color: #c2185b;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.sc-count .unit { font-size: 0.55em; font-weight: 600; color: #888; }
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  background: #faf3ff;
+  padding: 10px;
+  border-radius: 12px;
+  min-height: 56px;
+  margin-bottom: 12px;
+}
+.sticker-grid .star {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1em;
+}
+.sticker-grid .star.filled {
+  filter: none;
+}
+.sticker-grid .star.empty {
+  opacity: 0.18;
+  filter: grayscale(1);
+}
+
+.sc-progress {
+  font-size: 0.88em;
+  color: #555;
+  background: #f5f5f5;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+.sc-progress .next-reward {
+  font-weight: 700;
+  color: #6a1b9a;
+}
+.progress-bar {
+  height: 8px;
+  background: #ede7f6;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.progress-bar > div {
+  height: 100%;
+  background: linear-gradient(90deg, #ab47bc, #ec407a);
+  transition: width 0.3s;
+}
+
+.sc-history {
+  font-size: 0.82em;
+  color: #777;
+  border-top: 1px dashed #e0d4ec;
+  padding-top: 10px;
+  margin-top: 6px;
+}
+.sc-history .h-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+.sc-history .h-give { color: #2e7d32; }
+.sc-history .h-redeem { color: #c2185b; }
+
+/* ─── 교사 모드 ─── */
+.teacher-panel {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 900px) {
+  .teacher-panel { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(106, 27, 154, 0.08);
+}
+.panel h2 {
+  margin: 0 0 14px;
+  font-size: 1.15em;
+  color: #4a148c;
+  border-bottom: 2px solid #ede7f6;
+  padding-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.teacher-student {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #ede7f6;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: #fafafa;
+}
+.teacher-student .ts-name {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: #4a148c;
+}
+.teacher-student .ts-count {
+  font-weight: 900;
+  color: #c2185b;
+  font-size: 1.1em;
+  min-width: 60px;
+  text-align: center;
+}
+.teacher-student .ts-count .unit { font-size: 0.7em; color: #888; font-weight: 500; }
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 0.95em;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-give {
+  background: #4caf50;
+  color: #fff;
+  font-size: 1.2em;
+  padding: 6px 14px;
+}
+.btn-give:hover { background: #2e7d32; }
+.btn-minus {
+  background: #fff;
+  color: #c2185b;
+  border: 1.5px solid #f8bbd0;
+  padding: 6px 10px;
+}
+.btn-minus:hover { background: #fce4ec; }
+.btn-redeem {
+  background: #ff9800;
+  color: #fff;
+  padding: 6px 12px;
+}
+.btn-redeem:hover { background: #e65100; }
+.btn-primary {
+  background: #6a1b9a;
+  color: #fff;
+}
+.btn-primary:hover { background: #4a148c; }
+.btn-secondary {
+  background: #fff;
+  color: #6a1b9a;
+  border: 1.5px solid #ce93d8;
+}
+.btn-secondary:hover { background: #f3e5f5; }
+.btn-danger {
+  background: #fff;
+  color: #c62828;
+  border: 1.5px solid #ef9a9a;
+  padding: 4px 10px;
+  font-size: 0.85em;
+}
+.btn-danger:hover { background: #ffebee; }
+
+.add-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.add-form input {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1.5px solid #d1c4e9;
+  border-radius: 8px;
+  font-size: 0.95em;
+  font-family: inherit;
+}
+.add-form input[type="number"] { flex: 0 0 100px; }
+.add-form input:focus { outline: none; border-color: #6a1b9a; }
+
+.reward-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #ffe0b2;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  background: #fff8e1;
+}
+.reward-item .r-icon { font-size: 1.5em; }
+.reward-item .r-name { font-weight: 700; color: #e65100; }
+.reward-item .r-cost {
+  font-weight: 900;
+  color: #c2185b;
+  font-size: 0.95em;
+  padding: 3px 8px;
+  background: #fce4ec;
+  border-radius: 8px;
+}
+
+/* 보상 교환 모달 */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal-backdrop.show { display: flex; }
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px;
+  max-width: 480px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.modal h3 {
+  margin: 0 0 12px;
+  color: #4a148c;
+}
+.modal .student-stickers {
+  background: #faf3ff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 0.95em;
+}
+.modal .reward-choose {
+  display: grid;
+  gap: 8px;
+}
+.modal .reward-choose button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  background: #fff;
+  border: 2px solid #ffe0b2;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.modal .reward-choose button:hover:not(:disabled) {
+  border-color: #ff9800;
+  background: #fff8e1;
+}
+.modal .reward-choose button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.modal .reward-choose .r-icon { font-size: 1.6em; }
+.modal .reward-choose .r-name { font-weight: 700; color: #e65100; }
+.modal .reward-choose .r-cost {
+  font-weight: 900;
+  color: #c2185b;
+  background: #fce4ec;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.9em;
+}
+.modal-close {
+  margin-top: 14px;
+  width: 100%;
+  padding: 10px;
+}
+
+/* 백업/복원 영역 */
+.io-area {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.io-area .btn { font-size: 0.85em; padding: 6px 12px; }
+
+/* 활동 로그 */
+.log-list {
+  max-height: 280px;
+  overflow-y: auto;
+  font-size: 0.85em;
+}
+.log-item {
+  padding: 7px 10px;
+  border-bottom: 1px solid #f0eaf5;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+.log-item .l-time { color: #999; font-size: 0.9em; }
+.log-item .l-give { color: #2e7d32; }
+.log-item .l-redeem { color: #c2185b; }
+
+.empty {
+  text-align: center;
+  color: #999;
+  padding: 30px 10px;
+  font-size: 0.9em;
+}
+
+/* 토스트 */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #2e7d32;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 24px;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 200;
+  font-size: 1em;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast.warn { background: #ef6c00; }
+.toast.error { background: #c62828; }
+
+.help-text {
+  font-size: 0.82em;
+  color: #888;
+  margin-top: 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <h1><span class="emoji">🌟</span>칭찬 스티커<span class="sub">혜화여고 특수학급</span></h1>
+  <div class="mode-toggle">
+    <button id="modeView" class="active">👀 학생 보기</button>
+    <button id="modeTeacher">👩‍🏫 교사 모드</button>
+  </div>
+</div>
+
+<main>
+
+<!-- 학생 보기 모드 -->
+<div id="viewStickers" class="view-stickers"></div>
+
+<!-- 교사 모드 -->
+<div id="teacherPanel" class="teacher-panel" style="display:none;">
+
+  <div>
+    <!-- 학생별 스티커 부여 -->
+    <div class="panel" style="margin-bottom:16px;">
+      <h2>🎯 학생별 스티커 관리</h2>
+      <div id="teacherStudents"></div>
+      <div class="help-text">＋ 버튼: 칭찬 스티커 1개 부여 / − 버튼: 잘못 부여한 스티커 회수 / 🎁 버튼: 보상 교환</div>
+    </div>
+
+    <!-- 학생 관리 -->
+    <div class="panel" style="margin-bottom:16px;">
+      <h2>👥 학생 명단 관리</h2>
+      <div class="add-form">
+        <input type="text" id="newStudentName" placeholder="새 학생 이름 입력 후 Enter">
+        <button class="btn btn-primary" id="addStudentBtn">＋ 추가</button>
+      </div>
+      <div id="studentManageList"></div>
+    </div>
+
+    <!-- 보상 관리 -->
+    <div class="panel">
+      <h2>🎁 보상 항목 관리</h2>
+      <div class="add-form">
+        <input type="text" id="newRewardIcon" placeholder="🍪" maxlength="2" style="flex:0 0 60px; text-align:center;">
+        <input type="text" id="newRewardName" placeholder="보상 이름 (예: 간식 1개)">
+        <input type="number" id="newRewardCost" placeholder="스티커 수" min="1" value="5">
+        <button class="btn btn-primary" id="addRewardBtn">＋ 추가</button>
+      </div>
+      <div id="rewardList"></div>
+    </div>
+  </div>
+
+  <div>
+    <!-- 활동 로그 -->
+    <div class="panel" style="margin-bottom:16px;">
+      <h2>📋 최근 활동 <button class="btn btn-secondary" id="clearLogBtn" style="font-size:0.75em; padding:4px 10px;">로그 비우기</button></h2>
+      <div id="activityLog" class="log-list"></div>
+    </div>
+
+    <!-- 백업/복원 -->
+    <div class="panel">
+      <h2>💾 데이터 백업·복원</h2>
+      <div class="io-area">
+        <button class="btn btn-primary" id="exportBtn">📤 JSON 내보내기</button>
+        <button class="btn btn-secondary" id="importBtn">📥 JSON 불러오기</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;">
+        <button class="btn btn-danger" id="resetBtn">🗑️ 전체 초기화</button>
+      </div>
+      <div class="help-text" style="margin-top:10px;">
+        데이터는 이 컴퓨터의 브라우저에 저장됩니다.<br>
+        다른 기기로 옮기거나 학기말 보관하려면 JSON 파일로 내보내세요.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</main>
+
+<!-- 보상 교환 모달 -->
+<div id="redeemModal" class="modal-backdrop">
+  <div class="modal">
+    <h3>🎁 보상 교환하기</h3>
+    <div class="student-stickers" id="redeemStudentInfo"></div>
+    <div class="reward-choose" id="redeemRewardList"></div>
+    <button class="btn btn-secondary modal-close" id="closeModalBtn">취소</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORAGE_KEY = 'praise_stickers_v1';
+
+const DEFAULT_DATA = {
+  students: [],
+  rewards: [
+    { id: 'r1', icon: '🍪', name: '간식 1개', cost: 5 },
+    { id: 'r2', icon: '⏰', name: '자유 시간 5분', cost: 10 },
+    { id: 'r3', icon: '🎵', name: '음악 신청', cost: 15 },
+    { id: 'r4', icon: '🎁', name: '특별 선물', cost: 30 }
+  ],
+  logs: []
+};
+
+let data = loadData();
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(DEFAULT_DATA);
+    const parsed = JSON.parse(raw);
+    return {
+      students: parsed.students || [],
+      rewards: parsed.rewards || structuredClone(DEFAULT_DATA.rewards),
+      logs: parsed.logs || []
+    };
+  } catch (e) {
+    return structuredClone(DEFAULT_DATA);
+  }
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function uid(prefix) {
+  return prefix + '_' + Math.random().toString(36).slice(2, 9);
+}
+
+function nowStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0')
+    + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+
+function toast(msg, type) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (type ? ' ' + type : '');
+  setTimeout(() => { el.className = 'toast'; }, 1800);
+}
+
+function findStudent(id) { return data.students.find(s => s.id === id); }
+function findReward(id) { return data.rewards.find(r => r.id === id); }
+
+function addLog(type, studentName, detail, amount) {
+  data.logs.unshift({
+    ts: nowStr(),
+    type: type,
+    studentName: studentName,
+    detail: detail,
+    amount: amount
+  });
+  if (data.logs.length > 200) data.logs = data.logs.slice(0, 200);
+}
+
+/* ─── 모드 전환 ─── */
+const modeViewBtn = document.getElementById('modeView');
+const modeTeacherBtn = document.getElementById('modeTeacher');
+const viewStickers = document.getElementById('viewStickers');
+const teacherPanel = document.getElementById('teacherPanel');
+
+modeViewBtn.addEventListener('click', () => setMode('view'));
+modeTeacherBtn.addEventListener('click', () => setMode('teacher'));
+
+function setMode(m) {
+  if (m === 'view') {
+    modeViewBtn.classList.add('active');
+    modeTeacherBtn.classList.remove('active');
+    viewStickers.style.display = 'grid';
+    teacherPanel.style.display = 'none';
+    renderViewMode();
+  } else {
+    modeTeacherBtn.classList.add('active');
+    modeViewBtn.classList.remove('active');
+    viewStickers.style.display = 'none';
+    teacherPanel.style.display = 'grid';
+    renderTeacherMode();
+  }
+}
+
+/* ─── 학생 보기 모드 렌더링 ─── */
+function renderViewMode() {
+  if (data.students.length === 0) {
+    viewStickers.innerHTML = '<div class="empty" style="grid-column:1/-1;">아직 등록된 학생이 없어요.<br>👩‍🏫 교사 모드에서 학생을 추가해 주세요.</div>';
+    return;
+  }
+  const sortedRewards = [...data.rewards].sort((a, b) => a.cost - b.cost);
+  viewStickers.innerHTML = data.students.map(s => {
+    const nextReward = sortedRewards.find(r => r.cost > s.stickers) || sortedRewards[sortedRewards.length - 1];
+    const progress = nextReward ? Math.min(100, Math.round((s.stickers / nextReward.cost) * 100)) : 100;
+    const stars = renderStarGrid(s.stickers);
+    const recentHistory = (s.history || []).slice(0, 3).map(h => `
+      <div class="h-item ${h.type === 'give' ? 'h-give' : 'h-redeem'}">
+        <span>${h.type === 'give' ? '✨ +' + h.amount : '🎁 ' + h.detail}</span>
+        <span style="color:#aaa;">${h.ts.split(' ')[0].slice(5)}</span>
+      </div>`).join('');
+    return `
+      <div class="student-card">
+        <div class="sc-head">
+          <div class="sc-name">${escapeHtml(s.name)}</div>
+          <div class="sc-count">${s.stickers}<span class="unit">개</span></div>
+        </div>
+        <div class="sticker-grid">${stars}</div>
+        <div class="sc-progress">
+          ${nextReward && s.stickers < nextReward.cost
+            ? `<span class="next-reward">${nextReward.icon} ${escapeHtml(nextReward.name)}</span>까지 <b>${nextReward.cost - s.stickers}개</b> 남았어요!`
+            : `🎉 모든 보상을 받을 수 있어요!`}
+          <div class="progress-bar"><div style="width:${progress}%;"></div></div>
+        </div>
+        ${recentHistory ? `<div class="sc-history">${recentHistory}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderStarGrid(count) {
+  const max = Math.max(20, Math.ceil(count / 10) * 10);
+  let html = '';
+  for (let i = 0; i < max; i++) {
+    html += `<span class="star ${i < count ? 'filled' : 'empty'}">⭐</span>`;
+  }
+  return html;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ─── 교사 모드 렌더링 ─── */
+function renderTeacherMode() {
+  renderTeacherStudents();
+  renderStudentManageList();
+  renderRewardList();
+  renderActivityLog();
+}
+
+function renderTeacherStudents() {
+  const el = document.getElementById('teacherStudents');
+  if (data.students.length === 0) {
+    el.innerHTML = '<div class="empty">아래에서 학생을 먼저 추가해 주세요.</div>';
+    return;
+  }
+  el.innerHTML = data.students.map(s => `
+    <div class="teacher-student">
+      <span class="ts-name">${escapeHtml(s.name)}</span>
+      <span class="ts-count">${s.stickers}<span class="unit"> ⭐</span></span>
+      <button class="btn btn-minus" data-act="minus" data-id="${s.id}" title="스티커 1개 회수">−</button>
+      <span style="display:inline-flex; gap:6px;">
+        <button class="btn btn-give" data-act="give" data-id="${s.id}">＋ 칭찬</button>
+        <button class="btn btn-redeem" data-act="redeem" data-id="${s.id}">🎁 교환</button>
+      </span>
+    </div>
+  `).join('');
+  el.querySelectorAll('button[data-act]').forEach(b => {
+    b.addEventListener('click', () => {
+      const id = b.dataset.id;
+      const act = b.dataset.act;
+      if (act === 'give') giveSticker(id);
+      else if (act === 'minus') minusSticker(id);
+      else if (act === 'redeem') openRedeemModal(id);
+    });
+  });
+}
+
+function renderStudentManageList() {
+  const el = document.getElementById('studentManageList');
+  if (data.students.length === 0) {
+    el.innerHTML = '<div class="empty" style="padding:14px;">등록된 학생이 없어요.</div>';
+    return;
+  }
+  el.innerHTML = data.students.map(s => `
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-bottom:1px solid #f0eaf5;">
+      <span>${escapeHtml(s.name)} <span style="color:#999; font-size:0.85em;">(스티커 ${s.stickers}개)</span></span>
+      <button class="btn btn-danger" data-del="${s.id}">삭제</button>
+    </div>
+  `).join('');
+  el.querySelectorAll('button[data-del]').forEach(b => {
+    b.addEventListener('click', () => deleteStudent(b.dataset.del));
+  });
+}
+
+function renderRewardList() {
+  const el = document.getElementById('rewardList');
+  if (data.rewards.length === 0) {
+    el.innerHTML = '<div class="empty" style="padding:14px;">보상이 없어요.</div>';
+    return;
+  }
+  el.innerHTML = data.rewards.sort((a,b)=>a.cost-b.cost).map(r => `
+    <div class="reward-item">
+      <span class="r-icon">${escapeHtml(r.icon)}</span>
+      <span class="r-name">${escapeHtml(r.name)}</span>
+      <span class="r-cost">⭐ ${r.cost}</span>
+      <button class="btn btn-danger" data-rdel="${r.id}">삭제</button>
+    </div>
+  `).join('');
+  el.querySelectorAll('button[data-rdel]').forEach(b => {
+    b.addEventListener('click', () => deleteReward(b.dataset.rdel));
+  });
+}
+
+function renderActivityLog() {
+  const el = document.getElementById('activityLog');
+  if (data.logs.length === 0) {
+    el.innerHTML = '<div class="empty">아직 활동 기록이 없어요.</div>';
+    return;
+  }
+  el.innerHTML = data.logs.slice(0, 50).map(log => {
+    let text = '';
+    let cls = '';
+    if (log.type === 'give') {
+      text = `✨ <b>${escapeHtml(log.studentName)}</b> +${log.amount} 스티커`;
+      cls = 'l-give';
+    } else if (log.type === 'minus') {
+      text = `↩️ <b>${escapeHtml(log.studentName)}</b> -${log.amount} 스티커 (회수)`;
+      cls = 'l-redeem';
+    } else if (log.type === 'redeem') {
+      text = `🎁 <b>${escapeHtml(log.studentName)}</b> ${escapeHtml(log.detail)} 교환 (-${log.amount})`;
+      cls = 'l-redeem';
+    }
+    return `<div class="log-item ${cls}"><span>${text}</span><span class="l-time">${log.ts}</span></div>`;
+  }).join('');
+}
+
+/* ─── 액션: 스티커 부여/회수 ─── */
+function giveSticker(id) {
+  const s = findStudent(id);
+  if (!s) return;
+  s.stickers += 1;
+  if (!s.history) s.history = [];
+  s.history.unshift({ type: 'give', amount: 1, ts: nowStr() });
+  addLog('give', s.name, '칭찬', 1);
+  saveData();
+  renderTeacherStudents();
+  renderActivityLog();
+  toast(`✨ ${s.name} +1 스티커!`);
+}
+
+function minusSticker(id) {
+  const s = findStudent(id);
+  if (!s) return;
+  if (s.stickers <= 0) { toast('스티커가 0개라 회수할 수 없어요', 'warn'); return; }
+  if (!confirm(`${s.name} 학생의 스티커 1개를 회수할까요?`)) return;
+  s.stickers -= 1;
+  if (!s.history) s.history = [];
+  s.history.unshift({ type: 'minus', amount: 1, ts: nowStr() });
+  addLog('minus', s.name, '회수', 1);
+  saveData();
+  renderTeacherStudents();
+  renderActivityLog();
+  toast(`↩️ ${s.name} -1 스티커`, 'warn');
+}
+
+/* ─── 보상 교환 ─── */
+let redeemingStudentId = null;
+const redeemModal = document.getElementById('redeemModal');
+
+function openRedeemModal(studentId) {
+  const s = findStudent(studentId);
+  if (!s) return;
+  if (data.rewards.length === 0) { toast('먼저 보상 항목을 추가해주세요', 'warn'); return; }
+  redeemingStudentId = studentId;
+  document.getElementById('redeemStudentInfo').innerHTML =
+    `<b>${escapeHtml(s.name)}</b> 학생의 현재 스티커: <b style="color:#c2185b;">⭐ ${s.stickers}개</b>`;
+  const sortedRewards = [...data.rewards].sort((a,b)=>a.cost-b.cost);
+  document.getElementById('redeemRewardList').innerHTML = sortedRewards.map(r => `
+    <button data-rid="${r.id}" ${s.stickers < r.cost ? 'disabled' : ''}>
+      <span class="r-icon">${escapeHtml(r.icon)}</span>
+      <span class="r-name">${escapeHtml(r.name)}</span>
+      <span class="r-cost">⭐ ${r.cost}</span>
+    </button>
+  `).join('');
+  document.querySelectorAll('#redeemRewardList button').forEach(b => {
+    b.addEventListener('click', () => redeem(b.dataset.rid));
+  });
+  redeemModal.classList.add('show');
+}
+
+function closeRedeemModal() {
+  redeemModal.classList.remove('show');
+  redeemingStudentId = null;
+}
+document.getElementById('closeModalBtn').addEventListener('click', closeRedeemModal);
+redeemModal.addEventListener('click', (e) => { if (e.target === redeemModal) closeRedeemModal(); });
+
+function redeem(rewardId) {
+  const s = findStudent(redeemingStudentId);
+  const r = findReward(rewardId);
+  if (!s || !r) return;
+  if (s.stickers < r.cost) { toast('스티커가 부족해요', 'error'); return; }
+  if (!confirm(`${s.name} 학생이 "${r.icon} ${r.name}"을(를) 교환합니다. 스티커 ${r.cost}개가 차감돼요. 진행할까요?`)) return;
+  s.stickers -= r.cost;
+  if (!s.history) s.history = [];
+  s.history.unshift({ type: 'redeem', amount: r.cost, detail: `${r.icon} ${r.name}`, ts: nowStr() });
+  addLog('redeem', s.name, `${r.icon} ${r.name}`, r.cost);
+  saveData();
+  renderTeacherStudents();
+  renderActivityLog();
+  closeRedeemModal();
+  toast(`🎁 ${s.name} → ${r.name} 교환 완료!`);
+}
+
+/* ─── 학생 추가/삭제 ─── */
+document.getElementById('addStudentBtn').addEventListener('click', addStudent);
+document.getElementById('newStudentName').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') addStudent();
+});
+
+function addStudent() {
+  const input = document.getElementById('newStudentName');
+  const name = input.value.trim();
+  if (!name) { toast('이름을 입력해 주세요', 'warn'); return; }
+  if (data.students.some(s => s.name === name)) { toast('이미 같은 이름의 학생이 있어요', 'warn'); return; }
+  data.students.push({ id: uid('s'), name: name, stickers: 0, history: [] });
+  saveData();
+  input.value = '';
+  renderTeacherStudents();
+  renderStudentManageList();
+  toast(`👤 ${name} 학생을 추가했어요`);
+}
+
+function deleteStudent(id) {
+  const s = findStudent(id);
+  if (!s) return;
+  if (!confirm(`${s.name} 학생을 명단에서 삭제할까요?\n(스티커 기록도 함께 삭제됩니다)`)) return;
+  data.students = data.students.filter(x => x.id !== id);
+  saveData();
+  renderTeacherStudents();
+  renderStudentManageList();
+  toast(`${s.name} 학생을 삭제했어요`, 'warn');
+}
+
+/* ─── 보상 추가/삭제 ─── */
+document.getElementById('addRewardBtn').addEventListener('click', addReward);
+['newRewardIcon', 'newRewardName', 'newRewardCost'].forEach(id => {
+  document.getElementById(id).addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') addReward();
+  });
+});
+
+function addReward() {
+  const icon = document.getElementById('newRewardIcon').value.trim() || '🎁';
+  const name = document.getElementById('newRewardName').value.trim();
+  const cost = parseInt(document.getElementById('newRewardCost').value, 10);
+  if (!name) { toast('보상 이름을 입력해 주세요', 'warn'); return; }
+  if (!cost || cost < 1) { toast('필요 스티커 수를 입력해 주세요', 'warn'); return; }
+  data.rewards.push({ id: uid('r'), icon, name, cost });
+  saveData();
+  document.getElementById('newRewardIcon').value = '';
+  document.getElementById('newRewardName').value = '';
+  document.getElementById('newRewardCost').value = '5';
+  renderRewardList();
+  toast(`🎁 "${name}" 보상을 추가했어요`);
+}
+
+function deleteReward(id) {
+  const r = findReward(id);
+  if (!r) return;
+  if (!confirm(`"${r.icon} ${r.name}" 보상을 삭제할까요?`)) return;
+  data.rewards = data.rewards.filter(x => x.id !== id);
+  saveData();
+  renderRewardList();
+  toast('보상을 삭제했어요', 'warn');
+}
+
+/* ─── 로그 비우기 ─── */
+document.getElementById('clearLogBtn').addEventListener('click', () => {
+  if (data.logs.length === 0) return;
+  if (!confirm('활동 로그를 모두 지울까요?\n(학생별 스티커 수와 히스토리는 유지됩니다)')) return;
+  data.logs = [];
+  saveData();
+  renderActivityLog();
+  toast('로그를 비웠어요');
+});
+
+/* ─── 백업/복원 ─── */
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const d = new Date();
+  const fname = `칭찬스티커_백업_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fname;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('📤 백업 파일을 내려받았어요');
+});
+
+document.getElementById('importBtn').addEventListener('click', () => {
+  document.getElementById('importFile').click();
+});
+document.getElementById('importFile').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (!parsed.students || !Array.isArray(parsed.students)) throw new Error('형식 오류');
+      if (!confirm('현재 데이터를 덮어쓰고 불러온 데이터로 교체할까요?')) return;
+      data = {
+        students: parsed.students,
+        rewards: parsed.rewards || structuredClone(DEFAULT_DATA.rewards),
+        logs: parsed.logs || []
+      };
+      saveData();
+      renderTeacherMode();
+      toast('📥 데이터를 불러왔어요');
+    } catch (err) {
+      toast('파일 형식이 올바르지 않아요', 'error');
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+  e.target.value = '';
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (!confirm('정말 모든 데이터를 초기화할까요?\n학생 명단, 스티커 수, 보상 항목, 로그가 모두 삭제됩니다.\n(되돌릴 수 없어요)')) return;
+  if (!confirm('한 번 더 확인할게요. 정말 초기화할까요?')) return;
+  data = structuredClone(DEFAULT_DATA);
+  saveData();
+  renderTeacherMode();
+  toast('전체 데이터를 초기화했어요', 'warn');
+});
+
+/* ─── 초기 ─── */
+setMode('view');
+</script>
+
+</body>
+</html>
